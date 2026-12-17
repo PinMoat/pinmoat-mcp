@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "pinmoat": {
+      "command": "pinmoat-mcp",
+      "env": {
+        "PINMOAT_API_TOKEN": "your-api-key"
+      }
+    }
+  }
+}

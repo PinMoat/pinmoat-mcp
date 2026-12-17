@@ -1,0 +1,57 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pinmoat-mcp"
+version = "0.1.0"
+description = "MCP server for the PinMoat Places API: let AI agents find local competitors across 24.5M US businesses."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "PinMoat", url = "https://pinmoat.com" }]
+keywords = [
+    "mcp",
+    "model-context-protocol",
+    "grok",
+    "ai-agents",
+    "local-seo",
+    "places",
+    "competitor-analysis",
+    "foursquare",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Libraries",
+]
+dependencies = [
+    "mcp>=2.3,<3",
+    "httpx>=0.27",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8",
+    "pytest-asyncio>=0.24",
+]
+
+[project.urls]
+Homepage = "https://pinmoat.com"
+Repository = "https://github.com/PinMoat/pinmoat-mcp"
+Issues = "https://github.com/PinMoat/pinmoat-mcp/issues"
+
+[project.scripts]
+pinmoat-mcp = "pinmoat_mcp.server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pinmoat_mcp"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
